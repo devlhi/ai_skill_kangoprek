@@ -47,9 +47,10 @@ Verifikasi skill sudah terbaca:
 omp skill list
 ```
 
-### 3. Terapkan Setting Maksimal OMP
-- Lihat template siap pakai di [`config/config.example.yml`](config/config.example.yml).
-- Baca penjelasan lengkap setiap fitur, binary LSP, Browser Relay, `/vibe`, dan Agent Hub di **[`PANDUAN-OMP-MAKSIMAL.md`](PANDUAN-OMP-MAKSIMAL.md)**.
+### 3. Terapkan Setting Maksimal OMP (+ Integrasi 9router)
+- Pengguna **9router**: ikuti panduan langkah demi langkah di **[`PANDUAN-9ROUTER-OMP.md`](PANDUAN-9ROUTER-OMP.md)** dan template [`config/models.9router.example.yml`](config/models.9router.example.yml).
+- Template setting global OMP: [`config/config.example.yml`](config/config.example.yml).
+- Panduan lengkap seluruh fitur, binary LSP, Browser Relay, `/vibe`, dan Agent Hub: **[`PANDUAN-OMP-MAKSIMAL.md`](PANDUAN-OMP-MAKSIMAL.md)**.
 
 ---
 
@@ -57,10 +58,12 @@ omp skill list
 
 ```text
 ai_skill_kangoprek/
-├── README.md                    # Ringkasan & instalasi cepat
-├── PANDUAN-OMP-MAKSIMAL.md      # Panduan lengkap setup & workflow OMP untuk developer
+├── README.md                        # Ringkasan & instalasi cepat
+├── PANDUAN-OMP-MAKSIMAL.md          # Panduan lengkap setup & workflow OMP untuk developer
+├── PANDUAN-9ROUTER-OMP.md           # Panduan khusus koneksi 9router + Combo + Vision di OMP
 ├── config/
-│   └── config.example.yml       # Template ~/.omp/agent/config.yml beserta penjelasan
+│   ├── config.example.yml           # Template ~/.omp/agent/config.yml beserta penjelasan
+│   └── models.9router.example.yml   # Template ~/.omp/agent/models.yml khusus 9router (placeholder aman)
 └── skills/
     ├── appsec-endpoint-assessment/SKILL.md
     ├── cve-dependency-shield/SKILL.md

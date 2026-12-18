@@ -1,0 +1,26 @@
+# Contoh konfigurasi provider 9router di OMP: ~/.omp/agent/models.yml
+# Salin dari menu Dashboard 9router -> CLI Tools -> Oh My Pi, lalu ganti baseUrl & apiKey di bawah.
+# JANGAN commit file berisi API key asli ke repositori Git!
+
+providers:
+  9router:
+    # Ganti dengan URL 9router Anda (atau http://127.0.0.1:20128/v1 jika 9router jalan lokal):
+    baseUrl: https://9router.contoh-domain.com/v1
+
+    # Bisa isi string contoh "sk-..." dari 9router, ATAU nama environment variable (mis. NINEROUTER_API_KEY):
+    apiKey: sk-contoh-apikey-9router-anda
+
+    api: openai-completions
+    authHeader: true
+    disableStrictTools: true   # Wajib true agar route non-OpenAI (seperti Claude/Gemini di balik 9router) tidak menolak field strict
+    discovery:
+      type: proxy              # Otomatis memuat semua model & custom Combo dari endpoint /v1/models 9router
+
+    # Opsional: Aktifkan dukungan paste gambar (vision) pada custom Combo 9router Anda.
+    # Secara default nama Combo custom belum dikenali katalog bawaan sehingga terdaftar `images: no`.
+    # Tambahkan nama Combo Anda di bawah bila model di balik Combo tersebut mendukung gambar:
+    # modelOverrides:
+    #   combo-utama:
+    #     input: [text, image]
+    #   combo-reviewer:
+    #     input: [text, image]

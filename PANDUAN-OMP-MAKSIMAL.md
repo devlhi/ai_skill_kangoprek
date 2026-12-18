@@ -37,6 +37,8 @@ autolearn:
 - Gunakan `/memory view` atau `/memory diagnose` untuk memeriksa status memori.
 
 ### C. Pembagian `modelRoles` yang Tepat (Perhatian Khusus `judge` & `vision`)
+*(Jika Anda memakai AI gateway **9router**, lihat panduan khusus `models.yml` & Combo di [`PANDUAN-9ROUTER-OMP.md`](PANDUAN-9ROUTER-OMP.md)).*
+
 Atur lewat `/model` (tab Roles) atau di `config.yml`:
 - **`default` / `slow` / `task`**: model terkuat Anda (`:max` atau `:xhigh`) untuk eksekusi kode dan subagent utama.
 - **`plan` & `advisor`**: sebaiknya model kuat kedua sebagai *second opinion* arsitektur & code review.
