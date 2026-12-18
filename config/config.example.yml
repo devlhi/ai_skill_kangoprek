@@ -1,0 +1,71 @@
+# Contoh konfigurasi global OMP: ~/.omp/agent/config.yml
+# Salin dan sesuaikan nama provider/model di bawah dengan ~/.omp/agent/models.yml atau /login Anda.
+# Jangan pernah menaruh API key / secret di file ini.
+
+# Khusus Windows (hapus baris shellPath ini di macOS / Linux):
+# shellPath: C:\Program Files\Git\bin\bash.exe
+
+# --- 1. Pembagian Role Model ---
+# Ganti <provider>/<strong-model> dan <provider>/<reviewer-model> sesuai akun Anda
+# (contoh: anthropic/claude-opus-4-6:max, openai-codex/gpt-5.4:xhigh, atau custom gateway).
+modelRoles:
+  default: <provider>/<primary-model>:max
+  slow: <provider>/<primary-model>:max
+  task: <provider>/<primary-model>:max
+  smol: <provider>/<primary-model>:max     # Ubah ke :low atau model Flash/Haiku jika ingin hemat & super cepat
+  commit: <provider>/<primary-model>:max
+  memory: <provider>/<primary-model>:max
+  vision: <provider>/<vision-model>:max    # Pastikan memakai model yang mendukung gambar (images: yes)
+  plan: <provider>/<reviewer-model>:max
+  advisor: <provider>/<reviewer-model>:max
+  widget: <provider>/<reviewer-model>:xhigh
+  judge: <provider>/<primary-model>:low    # WAJIB cepat (:low / native judge) karena timeout judgment 3 detik
+
+retry:
+  fallbackChains:
+    default:
+      - <provider>/<reviewer-model>
+
+# --- 2. Second-Model Review Otomatis (Advisor) ---
+advisor:
+  enabled: true
+  reviewMode: agent-end   # Review di akhir turn: menangkap bug/klaim salah tanpa boros interupsi tiap langkah
+
+# --- 3. Memori Jangka Panjang Lintas Sesi & Auto-Learn ---
+memory:
+  backend: mnemopi
+mnemopi:
+  scoping: per-project-tagged     # Memori terisolasi per proyek + tetap me-recall pelajaran global
+  embeddingVariant: multilingual  # Mendukung Bahasa Indonesia & Inggris
+autolearn:
+  enabled: true                   # Aktifkan tool learn & manage_skill
+
+# --- 4. Keamanan, LSP & Kualitas Kode ---
+bash:
+  gitGuard: true          # Cegah git reset --hard / git stash tidak sengaja di checkout utama
+lsp:
+  diagnosticsOnEdit: true # Cek error tipe/sintaks lewat LSP setiap selesai edit file
+astGrep:
+  enabled: true           # Pencarian kode struktural berbasis AST (ast_grep)
+security:
+  enabled: true           # Scanner keamanan native OMP (security_scan & security://)
+
+# --- 5. Sesi Panjang & Subagent Paralel ---
+checkpoint:
+  enabled: true           # Aktifkan checkpoint & rewind konteks di sesi panjang
+task:
+  isolation:
+    enabled: true         # Subagent paralel bisa edit di worktree terisolasi tanpa saling tabrak
+
+# --- 6. Integrasi GitHub, Browser Asli & Desktop ---
+github:
+  enabled: true           # Aktif bila binary `gh` tersedia di PATH
+browser:
+  relay: true             # Kontrol Chrome asli yang sudah login (jalankan `omp browser-relay install`)
+computer:
+  enabled: true           # Kontrol GUI desktop (Accessibility + Screen Recording di macOS / Win32 di Windows)
+
+# --- 7. Opsional: Muat langsung folder skills dari repo ini ---
+# skills:
+#   customDirectories:
+#     - ~/ai_skill_kangoprek/skills
